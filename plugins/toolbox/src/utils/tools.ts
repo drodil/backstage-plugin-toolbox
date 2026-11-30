@@ -1,6 +1,15 @@
-import { TFunction } from 'i18next';
 import { Tool } from '@drodil/backstage-plugin-toolbox-react';
 import { defaultTools } from '../components/Root/tools';
+
+/**
+ * Looks up a translated string, falling back to `defaultValue`. The toolbox
+ * passes the `t` from `useTranslationRef`, so i18next stays a detail of the
+ * app's translation API and the plugin needs no copy of its own.
+ */
+export type TranslateFunction = (
+  key: string,
+  options: { defaultValue: string },
+) => string;
 
 export interface GetSortedToolsProps {
   extraTools?: Tool[];
@@ -9,7 +18,7 @@ export interface GetSortedToolsProps {
   backendTools?: string[];
   toolFilterFunction?: (tool: Tool) => boolean;
   favoritesCategory: string;
-  t?: TFunction;
+  t?: TranslateFunction;
 }
 
 /**
@@ -73,7 +82,7 @@ export function getSortedTools({
     });
 }
 
-export function getToolTitle(tool: Tool, t?: TFunction): string {
+export function getToolTitle(tool: Tool, t?: TranslateFunction): string {
   const name = tool.displayName || tool.name;
   if (!name) return 'Name Not Defined';
   const category = tool.category || 'Miscellaneous';

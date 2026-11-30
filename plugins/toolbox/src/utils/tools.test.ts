@@ -1,6 +1,5 @@
-import { getSortedTools, getToolTitle } from './tools';
+import { getSortedTools, getToolTitle, TranslateFunction } from './tools';
 
-import { TFunction } from 'i18next';
 import { Tool } from '@drodil/backstage-plugin-toolbox-react';
 import { defaultTools } from '../components/Root/tools';
 
@@ -10,10 +9,7 @@ const mockTools: Tool[] = [
   { id: 'c', name: 'Gamma', category: 'Convert', component: {} as any },
 ];
 
-const mockT: TFunction = (key: string | string[]) => {
-  const k = Array.isArray(key) ? key[0] : key;
-  return `translated:${k}` as any;
-};
+const mockT: TranslateFunction = key => `translated:${key}`;
 
 describe('getSortedTools', () => {
   it('returns all tools sorted by category when tools is provided', () => {
