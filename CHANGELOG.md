@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [2.2.1](https://github.com/drodil/backstage-plugin-toolbox/compare/v2.2.0...v2.2.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **toolbox:** drop the i18next dependency ([54bc7e8](https://github.com/drodil/backstage-plugin-toolbox/commit/54bc7e8e5d5b490e76950bb63b9b913f6193974e))
+
 ## [2.2.0](https://github.com/drodil/backstage-plugin-toolbox/compare/v2.1.1...v2.2.0) (2026-11-23)
 
 
